@@ -1,0 +1,23 @@
+from datetime import date
+
+birth_year = int(input("Enter your birth year: "))
+birth_month = int(input("Enter your birth month (1-12): "))
+birth_day = int(input("Enter your birth day: "))
+today = date.today()
+
+years = today.year - birth_year
+months = today.month - birth_month
+days = today.day - birth_day
+
+if days < 0:
+    months -= 1
+    if today.month == 1:  # If current month is January
+        days += (date(today.year - 1, 12, 1) - date(today.year - 1, 11, 1)).days
+    else:
+        days += (date(today.year, today.month, 1) - date(today.year, today.month - 1, 1)).days
+
+if months < 0:
+    years -= 1
+    months += 12
+
+print(f"my  age is {years} years, {months} months, and {days} days.")
